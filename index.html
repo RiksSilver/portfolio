@@ -115,7 +115,13 @@
   </div>
 
   <script>
-    const url = 'portfolio.pdf';
+    const url = './portfolio.pdf';
+
+async function loadPDF() {
+  const response = await fetch(url);
+  const data = await response.arrayBuffer();
+  return pdfjsLib.getDocument({ data: data }).promise;
+}
 
     const pdfjsLib = window['pdfjs-dist/build/pdf'];
     pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -123,7 +129,7 @@
 
     let pdfDoc = null;
 
-    pdfjsLib.getDocument(url).promise.then(function(pdf) {
+   loadPDF().then(function(pdf) {
       pdfDoc = pdf;
 
       let loadedPages = 0;
